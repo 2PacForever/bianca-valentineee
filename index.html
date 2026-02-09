@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Bianca 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    max-width: 600px;
+}
+
+img {
+    width: 240px;
+    height: 240px;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 4px solid white;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+button {
+    font-size: 18px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.yes {
+    background: #ff3e6c;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="muzica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="app">
+    <img src="poza1.jpg">
+    <h1>Bianca, îți amintești momentul ăsta? 💕</h1>
+    <button class="yes" onclick="next()">Da 🥰</button>
+</div>
+
+<button onclick="playMusic()" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+">
+🎶 Music
+</button>
+
+<script>
+let step = 0;
+
+const screens = [
+    {
+        img: "poza.jpeg",
+        text: "Bianca, îți amintești momentul ăsta cand eram muie de bat? 💕",
+        button: "Da 🥰"
+    },
+    {
+        img: "poza2.jpeg",
+        text: "Te iubesc sufleul meu 🥹",
+        button: "Continuă 💖"
+    },
+    {
+        img: "poza3.jpeg",
+        text: "Fiecare clipă cu tine e specială ✨",
+        button: "Încă una 😍"
+    },
+    {
+        img: "poza3.jpeg",
+        text: "💘 Bianca, vrei să fii iubita mea sa mergem la strans bureti pana cand moartea sau Miha ne vor desparti??? 💘",
+        button: "DA 💕"
+    }
+];
+
+function next() {
+    step++;
+    if (step < screens.length) {
+        document.getElementById("app").innerHTML = `
+            <img src="${screens[step].img}">
+            <h1>${screens[step].text}</h1>
+            <button class="yes" onclick="next()">${screens[step].button}</button>
+        `;
+    } else {
+        document.body.innerHTML = `
+            <h1>😍 Știam eu! Te iubesc, Bianca! 💖</h1>
+        `;
+    }
+}
+
+function playMusic() {
+    document.getElementById("bgMusic").play();
+}
+</script>
+
+</body>
+</html>
